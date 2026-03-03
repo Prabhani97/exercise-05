@@ -1,0 +1,408 @@
+---
+title: "document"
+format: html
+editor: visual
+---
+
+## **Exercise 05 - Generate Sampling Distributions and CIs**
+
+#### **Challenge 1**
+
+#### Step 01
+
+First loading the data set as a tibble using read_csv(). Loading the packages needed for data wrangling and plotting
+
+```{r}
+library(tidyverse)
+f<- "https://raw.githubusercontent.com/difiore/ada-datasets/main/IMDB-movies.csv"
+d <- read_csv(f, show_col_types = TRUE)
+str(d)
+```
+
+#### Step 02
+
+Now we have to filter the data set to select just movies from 1920–1979 and movies that has run time between 60–180 minutes. Should have **5651 movies**. Also creating the new variable "decade" from 'startYear" .
+
+I use filter() from {dplyr} functions to filter the required year ranges and runtime ranges, mutate() to create a new column and assign values to it based on a case given and the pipe operator to do this.
+
+At the end I use factor() to reorder the new categorical data column chronologically. Now we have a population, the filtered dataset.
+
+```{r}
+d <- d %>%
+  filter(startYear >= 1920, startYear <= 1979,
+         runtimeMinutes >= 60, runtimeMinutes <= 180) %>%
+  mutate(decade = case_when(
+    startYear >= 1920 & startYear <= 1929 ~ "20s",
+    startYear >= 1930 & startYear <= 1939 ~ "30s",
+    startYear >= 1940 & startYear <= 1949 ~ "40s",
+    startYear >= 1950 & startYear <= 1959 ~ "50s",
+    startYear >= 1960 & startYear <= 1969 ~ "60s",
+    startYear >= 1970 & startYear <= 1979 ~ "70s",
+    TRUE ~ NA_character_
+  )) %>%
+  mutate(decade = factor(decade, levels = c("20s","30s","40s","50s","60s","70s")))
+
+```
+
+If we check how many left now, we can see 5651
+
+```{r}
+nrow(d)
+```
+
+#### Step 03
+
+Moving to descriptive statistics of the above populations, now I use {ggplot2} to plot histograms of the distribution of **runtimeMinutes** for each decade. We need a separate panel for each decade as well. Since there is 6 decades let's use a 3 column panel.
+
+Here we can use geom_histogram() to create the histogram and facet_wrap(\~decade) to create a separate histogram panel for each decade so we can compare shapes and typical runtimes across decades.
+
+```{r}
+p<- ggplot(d, aes(x = runtimeMinutes)) +
+  geom_histogram(binwidth = 5, boundary = 0) +
+  facet_wrap(~decade, ncol = 3) +
+  labs(x = "Runtime (minutes)", y = "Count",
+       title = "Runtime Distributions by Decade (1920–1979)") +
+  theme_minimal()
+
+p
+```
+
+#### Step 04
+
+Now we have to calculate population mean and population standard deviation in **runtimeMinutes** for each decade. For this I create a function called "pop_sd".
+
+```{r}
+pop_sd <- function(x) {
+  sqrt(mean((x - mean(x))^2))
+}
+
+```
+
+Now let's group the data by the decade and use summarize() to compute the population mean and population run time.
+
+```{r}
+results <- d %>%
+  group_by(decade) %>%
+  summarize(
+    pop_mean_runtime = mean(runtimeMinutes, na.rm = TRUE),
+    pop_sd_runtime   = pop_sd(runtimeMinutes),
+    pop_N            = n()
+  )
+
+results
+```
+
+#### Step 05
+
+We need to draw one sample of 100 movies per each decade now and compute sample mean and sample SD per decade.
+
+To draw one sample of 100 from each decade let's use following function. Inside that function we can use slice_sample() function to draw samples without replacement. Drawn sample_100 is also like a mini data set now.
+
+```{r}
+sample_100 <- d  %>%
+  group_by(decade)  %>%
+  slice_sample(n = 100, replace = FALSE)  %>% # randomly picking 100 rows from each decade group.
+  ungroup()
+
+sample_100
+```
+
+Now we can compute sample mean and sample standard deviation for runtime in this mini dataset in each decade and asisgn the values to a tibble.
+
+```{r}
+sample_statistics <- sample_100  %>%
+  group_by(decade)  %>%
+  summarize(
+    sample_mean_runtime = mean(runtimeMinutes),
+    sample_sd_runtime   = sd(runtimeMinutes),  # because this is a sample here we use (n-1)
+    n = n(),
+    .groups = "drop"
+  )
+
+sample_statistics
+```
+
+#### Step 06
+
+Calculating for each decade the standard error around our estimate of the population mean **runtimeMinutes** based on the standard deviation and sample size (n=100 movies) of our single sample.
+
+Now that we have calculated sample_sd_runtime in the above step we can use that here to calculate standard error from single sample. We can add this column to the above same column sample_statistics using mutate() and writing the required operation inside.
+
+To calculate the standard error we can use the formula of sample standard deviation / sqrt (sample size), where sample size is equal to 100 here.
+
+And let's add that se_from_single_sample column to our sample_statistics table too.
+
+```{r}
+sample_statistics <- sample_statistics %>%
+  mutate(se_from_single_sample = sample_sd_runtime / sqrt(n))
+
+sample_statistics
+```
+
+#### **Step 07**
+
+Now we have to compare the above calculated actual population mean for each decade and to the expected SE in the population mean for samples of size 100 based on the known population standard deviation for each decade. We can use join() for this type of a task.
+
+We can join the single sample summaries with population summaries by decade.
+
+```{r}
+comparing_statistics <- sample_statistics %>%
+  left_join(results, by = "decade") %>%
+  mutate(
+    mean_error = sample_mean_runtime - pop_mean_runtime,
+    se_expected_from_population = pop_sd_runtime / sqrt(n) # we found this pop_sd_runtime in step 04 and now dividing it by sqrt(n) to get the standard error expected from population
+  )
+
+comparing_statistics
+```
+
+From above we can see how close each sample mean is to the actual population mean and comparing the sample based standard error and the expected standard error.
+
+#### Step 08
+
+Now we have to generate sampling distributions of mean run time by decade, by:
+
+\(a\) reps -1000 samples , sample size = 100
+
+We are going to need rep_sample_n() from {infer} to do this, so I am going to install the package now below.
+
+```{r}
+#install.packages("infer")
+```
+
+```{r}
+library(infer)
+```
+
+\(b\) then we also have to calculate the mean **runtimeMinutes** and the standard deviation in **runtimeMinutes** for each decade.
+
+I am experiencing some unexpected values using a rep_sample_n() function here, because my SD of sample means were very huge values. Also my standard error values from sampling distribution was also high.
+
+```{r}
+# reps <- 1000
+# n_samp <- 100
+# 
+# sample_distribution <- d %>%
+#   group_by(decade) %>%
+#   rep_sample_n(size = n_samp, reps = reps, replace = FALSE) %>%
+#   group_by(decade, replicate) %>%
+#   summarize(
+#     sample_mean_runtime = mean(runtimeMinutes),
+#     sample_sd_runtime   = sd(runtimeMinutes),
+#     .groups = "drop"
+#   )
+# 
+# sample_distribution
+# 
+# glimpse(sample_distribution)
+```
+
+So i am giing to use a for() loop to do this,Here I am manually isolating each decade , then sample from each decade only.
+
+```{r}
+reps <- 1000
+n_samp <- 100
+
+sample_distribution <- tibble() # Creating an empty tibble to store results
+
+# Looping over decades
+for (dec in levels(d$decade)) {
+  
+  decade_data <- d %>% filter(decade == dec)   # Subsetting data for one decade
+  
+  # Looping over replicates
+  for (i in 1:reps) {
+    
+    sample <- slice_sample(decade_data, n = n_samp, replace = FALSE)   # Drawing one random sample of size 100
+    
+    # Calculating mean and SD
+    sample_mean <- mean(sample$runtimeMinutes)
+    sample_sd   <- sd(sample$runtimeMinutes)
+    
+    sample_distribution <- bind_rows(
+      sample_distribution,
+      tibble(
+        decade = dec,
+        replicate = i,
+        sample_mean_runtime = sample_mean,
+        sample_sd_runtime = sample_sd
+      )
+    )
+  }
+}
+
+sample_distribution
+```
+
+I have done repeated sampling by taking random 1000 samples of size 100 from each decade and for each replicate sample calculated the sample mean and sample standard deviation using summarize(). The collection of replicate means shows the sampling distribution of the mean for each decade.
+
+#### Step 09
+
+Now for each decade let's calculate mean of sampling distribution of means (should approximate population mean) ,SD of sampling distribution of means (this is an SE estimate)
+
+```{r}
+sampling_summary <- sample_distribution  %>%
+  group_by(decade)  %>%
+  summarize(
+    mean_of_sample_means = mean(sample_mean_runtime),
+    se_from_sampling_dist = sd(sample_mean_runtime),
+    .groups = "drop"
+  )
+
+sampling_summary
+```
+
+Now we can plot the histogram for sampling distribution of means. Using ggplot() for this,
+
+```{r}
+ggplot(sample_distribution, aes(x = sample_mean_runtime)) +
+  geom_histogram(binwidth = 1, boundary = 0) +
+  facet_wrap(~decade, ncol = 3, scales = "free_y") +
+  labs(x = "Sample mean runtime (minutes)", y = "Count",
+       title = "Sampling Distributions of Mean Runtime (n=100, reps=1000)") +
+  theme_minimal()
+```
+
+thinking about the shape of the histograms, we can say that histograms of sample means are typically bell-shaped because averages tend to become normal as sample size increases.
+
+#### Step 10
+
+Now finally we have to compare the standard error in runtimeMinutes for samples of size 100 from each decade.
+
+1\) as estimated from my first sample of 100 movies 2) as calculated from the known *population* standard deviations for each decade , 3) as estimated from the sampling distribution of sample means for each decade
+
+```{r}
+final_comparison <- sample_statistics %>%
+  select(decade, se_from_single_sample) %>%
+  left_join(results %>%
+              mutate(se_expected_from_population = pop_sd_runtime / sqrt(100)) %>%
+              select(decade, se_expected_from_population),
+            by = "decade") %>%
+  left_join(sampling_summary %>%
+              select(decade, se_from_sampling_dist),
+            by = "decade")
+
+final_comparison
+```
+
+The 3 approaches seems to be giving approximately similar error estimates for decades.
+
+#### **Challenge 02**
+
+#### **Step 01**
+
+First I loaded zombies.csv from the provided URL as tibble "z" and I am inspecting the variables inside as well.
+
+```{r}
+f1 <- "https://raw.githubusercontent.com/difiore/ada-datasets/main/zombies.csv"
+z <- read_csv(f1, show_col_types = TRUE)
+
+glimpse(z)
+
+head(z, n = 10)
+```
+
+#### Step 02
+
+Now we need to calculate the population mean and standard deviation for each quantitative random variable in the data set (height, weight, age, number of zombies killed, and years of education. We can check for all the quantitative random variables in the data set. We can skip "id" from the list.
+
+```{r}
+
+is_quantitative <- sapply(z, is.numeric)
+quantitative_vars <- names(z)[is_quantitative]
+print(quantitative_vars)
+
+```
+
+Calculating the population mean and standard deviation for each quantitative random variable identified above using summarize(acorss()). We are going to need the functions as same for calculating the pop_sd(). We do not use `sd()` here because `sd()` uses n − 1 (sample SD)
+
+```{r}
+
+pop_sd <- function(x) {
+  sqrt(mean((x - mean(x))^2))
+}
+```
+
+```{r}
+population_statistics <- z %>%
+  summarize(
+    across(
+      c(height, weight, age, zombies_killed, years_of_education),
+      list(pop_mean = ~mean(.x), pop_sd = ~pop_sd(.x))
+    )
+  )
+
+population_statistics
+```
+
+#### Step 03
+
+Now let's plot above variables using {ggplot} and make boxplots of each of these variables by gender.
+
+Converted numeric variables into long format. There is a reason for that. According to the way the dataset z is now, it is hard to draw boxplots of all variables once. So I have converted z into long format so one plotting command can draw boxplots for multiple variables.
+
+After that I created boxplots by gender for each variable using facet_wrap(), which makes a separate panel per variable.
+
+```{r}
+
+z_long <- z %>%
+  select(gender, height, weight, age, zombies_killed, years_of_education) %>%
+  pivot_longer(
+    cols = c(height, weight, age, zombies_killed, years_of_education),
+    names_to = "variable",
+    values_to = "value"
+  )
+
+head(z_long,10) # checking the format of the data table now
+
+ggplot(z_long, aes(x = gender, y = value)) +
+  geom_boxplot() +
+  facet_wrap(~variable, scales = "free") +
+  labs(x = "Gender", y = "Value", title = "Boxplots by Gender") +
+  theme_minimal()
+```
+
+#### Step 04
+
+Now we have to use {ggplot} and make scatterplots of height and weight in relation to age, using age as the variable. The drawn scatterplots shows us the relationships between age and height/weight.
+
+```{r}
+
+p1<-ggplot(z, aes(x = age, y = height, color = gender)) +
+  geom_point(alpha = 0.7)
+p1
+
+p2<-ggplot(z, aes(x = age, y = weight, color = gender)) +
+  geom_point(alpha = 0.7) 
+p2
+```
+
+#### Step 05
+
+Now that we have to plot a histogram for each variable we identified above, it would be easy for us to use the z_long tibble again.And again we can use facet_wrap() to create the number of panel we need in the plot equal to number of variables, and keep the scale for y free, because all the variables do not have same values.
+
+```{r}
+
+ggplot(z_long, aes(x = value)) +
+  geom_histogram(bins = 30) +
+  facet_wrap(~variable, scales = "free") +
+  theme_minimal()
+```
+
+By looking at the histograms we can say that the distributions of age,height and weight look normal because they seem to be roughly symmetric and bell shaped but the distributions of years_of_education and zombies_killed lood left skewed.
+
+and to see the normal distribution situation of the above distributions now we have to use Q-Q plots, first I had to look up what the Q-Q plot does. Well it is a graphical tool plotting the quantiles of the data against the quantiles of that distribution. If points lie close to the straight line, the data are approximately normal.
+
+Trying to implement it,
+
+```{r}
+ggplot(z_long, aes(sample = value)) +
+  stat_qq() +
+  stat_qq_line() +
+  facet_wrap(~variable, scales = "free") +
+  theme_minimal()
+```
+
+while plots of the first three distributions' (age, height and weight) Q-Q points seems to follow the line, the left skewed distirbutions' Q-Q points seemed to be away from the line. while I feel the distribution of years_of_education reflects a poisson distribution, the distribution of zombies_killed reflect also a poisson distribution, because I can see data are present as counts for some values.
+
+Step 06
