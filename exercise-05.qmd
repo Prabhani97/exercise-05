@@ -314,7 +314,7 @@ print(quantitative_vars)
 
 ```
 
-Calculating the population mean and standard deviation for each quantitative random variable identified above using summarize(acorss()). We are going to need the functions as same for calculating the pop_sd(). We do not use `sd()` here because `sd()` uses n − 1 (sample SD)
+Calculating the population mean and standard deviation for each quantitative random variable identified above using summarize(acorss()). We are going to need the functions as same for calculating the pop_sd(). We do not use `sd()` here because `sd()` uses n − 1 (sample SD).
 
 ```{r}
 
@@ -322,6 +322,8 @@ pop_sd <- function(x) {
   sqrt(mean((x - mean(x))^2))
 }
 ```
+
+Since our chosen identified variable are in a list now we use (.x) as a placeholder for the current element being processed from our list.
 
 ```{r}
 population_statistics <- z %>%
@@ -405,4 +407,210 @@ ggplot(z_long, aes(sample = value)) +
 
 while plots of the first three distributions' (age, height and weight) Q-Q points seems to follow the line, the left skewed distirbutions' Q-Q points seemed to be away from the line. while I feel the distribution of years_of_education reflects a poisson distribution, the distribution of zombies_killed reflect also a poisson distribution, because I can see data are present as counts for some values.
 
-Step 06
+#### Step 06
+
+Now we have to draw one sample of 50 zombie apocalypse survivors (without replacement) from this population. We can use slice_sample() just like in the previous challenge we used for this task as well.
+
+```{r}
+sample_of_50 <- z %>% 
+  slice_sample(n = 50, replace = FALSE)
+```
+
+Now we have to calculate the mean and sample standard deviation for each variable. So, going across all identifies numeric variables again,
+
+```{r}
+sample_of_50_statistics <- sample_of_50 %>%
+  summarize(
+    across(
+      c(height, weight, age, zombies_killed, years_of_education),
+      list(
+        mean = ~mean(.x),
+        sd   = ~sd(.x),
+        se   = ~sd(.x)/sqrt(length(.x)),# Calculating the standard error for each variable
+        
+        # using the same standard error to get 95% confidence interval for each mean
+        
+        confidence_interval_low  = ~mean(.x) + qt(0.025, df = length(.x)-1) * (sd(.x)/sqrt(length(.x))),
+        confidence_interval_high = ~mean(.x) + qt(0.975, df = length(.x)-1) * (sd(.x)/sqrt(length(.x)))
+      )
+    )
+  )
+
+sample_of_50_statistics
+```
+
+To get the 95% confidence interval of each mean we can use qt() in the process of getting the margin of error
+
+#### Step 07
+
+Now we have to draw another 199 samples to create a sampling distribution. Since we have one sample altogether all samples are 200. I am going to do this using a for loop again. Looping through 200 reps I pick samples of 50 using slice_sample inside the loop. And I am going to add the means of ecery variable of every sample I go through the loop into a list. Then I form a tibble out of those combining the rows.
+
+```{r}
+
+reps <- 200
+n_samp <- 50
+
+means_list <- vector("list", reps)
+
+for (i in 1:reps) {
+  sample_50_new <- z %>% slice_sample(n = n_samp, replace = FALSE)
+
+  means_list[[i]] <- tibble(
+    replicate = i,
+    height = mean(sample_50_new$height),
+    weight = mean(sample_50_new$weight),
+    age = mean(sample_50_new$age),
+    zombies_killed = mean(sample_50_new$zombies_killed),
+    years_of_education = mean(sample_50_new$years_of_education)
+  )
+}
+
+sample_means <- bind_rows(means_list)
+
+sample_means
+
+```
+
+Now that we do have the sample_means of all variables from all the 200 samples we picked, now we can go for looking at the mean and the SD of those sampling distributions and assign that to a summary table.
+
+```{r}
+
+sample_means_summary <- sample_means %>%
+  summarize(
+    across(
+      c(height, weight, age, zombies_killed, years_of_education),
+      list(sample_distribution_mean = ~mean(.x), samp_distribution_sd = ~sd(.x))
+    )
+  )
+
+sample_means_summary
+```
+
+Let's look at this the long table way for it to look clearly.
+
+```{r}
+
+sample_means_summary_long <- sample_means_summary %>%
+  pivot_longer(
+    cols = everything(),
+    names_to = c("variable", ".value"),
+    names_pattern = "(.*)_(sample_distribution_mean|samp_distribution_sd)"
+  )
+
+sample_means_summary_long
+```
+
+Now that we have to look for how do the SD values from above sampling distributions for each variable compare to the standard errors estimated from our first sample of size 50,
+
+standard errors estimated from our first sample of size 50,
+
+weight_se = 2.256843, height_se =0.5766397, age_se = 0.4226011 , years_of_education_se = 0.2779277, zombies_killed_se= 0.2193869
+
+they look pretty similar and approximately very near equal values.
+
+#### Step 08
+
+Now plotting the sampling distributions for each variable mean. According to the way the sample_means is now, it is hard to draw boxplots of all variables once. So I have converted sample_means into long format so one plotting command can draw boxplots for multiple variables.
+
+After that I created boxplots using facet_wrap(), which makes a separate panel per variable.
+
+```{r}
+sample_means_long <- sample_means %>%
+  pivot_longer(
+    cols = c(height, weight, age, zombies_killed, years_of_education),
+    names_to = "variable",
+    values_to = "mean_value"
+  )
+
+ggplot(sample_means_long, aes(x = mean_value)) +
+  geom_histogram(bins = 30) +
+  facet_wrap(~variable, scales = "free") +
+  labs(title = "Sampling Distributions of Sample Means",
+       x = "Sample mean", y = "Count") +
+  theme_minimal()
+```
+
+The sampling distributions seem normal for years_of_education and zombies_killed, which were not initially normally distributed. This occurs due to the Central Limit Theorem, which says that regardless of the initial distribution, the distribution of the sample mean will be roughly normal when the sample size is sufficiently big (in this case, n = 50).
+
+#### Step 09
+
+First Let's construct 95% confidence intervals directly from the sampling distributions by taking the 2.5% and 97.5% quantiles of the sample means.
+
+```{r}
+confidence_intervals_from_sampling_distributions <- sample_means_long %>%
+  group_by(variable) %>%
+  summarize(
+    confidence_interval_low  = quantile(mean_value, 0.025),
+    confidence_interval_high = quantile(mean_value, 0.975),
+    .groups = "drop"
+  )
+
+confidence_intervals_from_sampling_distributions
+```
+
+Comparison of the 95% Confidence Intervals between one sampled and sample distributioned values extracted. By looking at the values at step 07,
+
+The 95% confidence intervals estimated from a single sample of 50 individuals were generally very similar to the confidence intervals derived from the simulated sampling distributions of 200 sample means.
+
+-   For height, the CI based on the single sample ranged from 65.76 to 68.07, while the CI estimated from the sampling distribution ranged from 66.58 to 68.64. These intervals largely overlap and have similar widths.
+
+-   For weight, the single sample CI was 136.04 to 145.11, while the simulation-based CI was 139.07 to 148.76. Although the sampling-distribution interval is slightly wider and shifted upward, the intervals still overlap substantially.
+
+-   For age, the single sample CI ranged from 18.73 to 20.43, whereas the sampling-distribution CI ranged from 19.28 to 20.89. Again, the two intervals are very similar and overlap considerably.
+
+-   For zombies killed, the single sample CI was 2.60 to 3.48, compared to 2.58 to 3.46 from the sampling distribution. These intervals are almost identical.
+
+-   For years of education, the single sample CI ranged from 2.42 to 3.34, while the sampling-distribution CI ranged from 2.52 to 3.42, which are also very close.
+
+-   Overall, the two methods produce very similar confidence intervals, which is expected because the standard error estimated from a single sample approximates the standard deviation of the sampling distribution of the mean.
+
+#### Step 10
+
+Using bootstrapping to generate a 95% confidence interval for each variable mean by resampling 1000 samples, with replacement
+
+here we can take your original sample (the 50 survivors) and resample from it with replacement many times and compute the mean each time. Those means will create a bootstrap sampling distribution. I a, going to create a function to compute mean everytime and then the 2.5% and 97.5% quantile. We will need it for 95% CI.
+
+```{r}
+bootstrap_confidence_interval_mean <- function(x, reps= 1000) {
+  n <- length(x)
+  boot_means <- numeric(reps)
+
+  for (i in 1:reps) {
+    boot_sample <- sample(x, size = n, replace = TRUE)
+    boot_means[i] <- mean(boot_sample)
+  }
+
+  quantile(boot_means, c(0.025, 0.975))
+}
+```
+
+We have to do this for every chosen variable. So we create the bootstrap_results tibble to store these values.We can see that an empty tibble with 5 rows and 3 columns get created after this step.
+
+```{r}
+bootstrap_results <- tibble(
+  variable = c("height", "weight", "age", "zombies_killed", "years_of_education"),
+  confidence_interval_lows = NA_real_,
+  confidence_interval_highs = NA_real_
+)
+```
+
+Now we can go through every variable and calculate the bootstrap means and the quantile for 95% CI and add them to the empty tibble above we created to store the results.
+
+```{r}
+vars <- c("height", "weight", "age", "zombies_killed", "years_of_education")
+
+for (j in seq_along(vars)) {
+  v <- vars[j]
+  confidence_interval <- bootstrap_confidence_interval_mean(sample_of_50[[v]], reps = 1000)
+  bootstrap_results$confidence_interval_lows[j] <- confidence_interval[1]
+  bootstrap_results$confidence_interval_highs[j] <- confidence_interval[2]
+}
+
+bootstrap_results
+```
+
+Comparing the CI I got in this step to the CIs generated in Step 9, Following we have the tibble we got for CI lows and highs, using sampling distributions.
+
+**Vaues from step 09 below**
+
+![Compared to step 09, we can see that from bootstrapping we have also obtained low and high for CIs, very similar values. Overall, the two methods produce very similar confidence intervals.](images/clipboard-3380045981.png)
