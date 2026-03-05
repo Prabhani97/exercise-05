@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Exercise 05</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="exercise-05_files/libs/clipboard/clipboard.min.js"></script>
+<script src="exercise-05_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="exercise-05_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="exercise-05_files/libs/quarto-html/popper.min.js"></script>
+<script src="exercise-05_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="exercise-05_files/libs/quarto-html/anchor.min.js"></script>
+<link href="exercise-05_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="exercise-05_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="exercise-05_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="exercise-05_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="exercise-05_files/libs/bootstrap/bootstrap-81267100e462c21b3d6c0d5bf76a3417.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Exercise 05</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="generating-sampling-distributions-and-cis" class="level2">
+<h2 class="anchored" data-anchor-id="generating-sampling-distributions-and-cis"><strong>Generating Sampling Distributions and CIs</strong></h2>
+<section id="challenge-1" class="level4">
+<h4 class="anchored" data-anchor-id="challenge-1"><strong>Challenge 1</strong></h4>
+</section>
+<section id="step-01" class="level4">
+<h4 class="anchored" data-anchor-id="step-01">Step 01</h4>
+<p>First loading the data set as a tibble using read_csv(). Loading the packages needed for data wrangling and plotting</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.0     ✔ readr     2.1.6
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.1     ✔ tibble    3.3.1
+✔ lubridate 1.9.4     ✔ tidyr     1.3.2
+✔ purrr     1.2.1     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>f<span class="ot">&lt;-</span> <span class="st">"https://raw.githubusercontent.com/difiore/ada-datasets/main/IMDB-movies.csv"</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(f, <span class="at">show_col_types =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 28938 Columns: 10
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (6): tconst, titleType, primaryTitle, genres, nconst, director
+dbl (4): startYear, runtimeMinutes, averageRating, numVotes
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(d)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>spc_tbl_ [28,938 × 10] (S3: spec_tbl_df/tbl_df/tbl/data.frame)
+ $ tconst        : chr [1:28938] "tt0002130" "tt0002844" "tt0003037" "tt0003165" ...
+ $ titleType     : chr [1:28938] "movie" "movie" "movie" "movie" ...
+ $ primaryTitle  : chr [1:28938] "Dante's Inferno" "Fantômas: In the Shadow of the Guillotine" "Fantomas: The Man in Black" "Fantômas: The Dead Man Who Killed" ...
+ $ startYear     : num [1:28938] 1911 1913 1913 1913 1913 ...
+ $ runtimeMinutes: num [1:28938] 68 54 61 90 85 78 148 59 61 82 ...
+ $ genres        : chr [1:28938] "Adventure,Drama,Fantasy" "Crime,Drama" "Crime,Drama" "Crime,Drama,Mystery" ...
+ $ averageRating : num [1:28938] 7 7 7 7 6.5 6.5 7.1 6.9 6.2 6.3 ...
+ $ numVotes      : num [1:28938] 2082 1877 1307 1010 1686 ...
+ $ nconst        : chr [1:28938] "nm0078205" "nm0275421" "nm0275421" "nm0275421" ...
+ $ director      : chr [1:28938] "Francesco Bertolini" "Louis Feuillade" "Louis Feuillade" "Louis Feuillade" ...
+ - attr(*, "spec")=
+  .. cols(
+  ..   tconst = col_character(),
+  ..   titleType = col_character(),
+  ..   primaryTitle = col_character(),
+  ..   startYear = col_double(),
+  ..   runtimeMinutes = col_double(),
+  ..   genres = col_character(),
+  ..   averageRating = col_double(),
+  ..   numVotes = col_double(),
+  ..   nconst = col_character(),
+  ..   director = col_character()
+  .. )
+ - attr(*, "problems")=&lt;externalptr&gt; </code></pre>
+</div>
+</div>
+</section>
+<section id="step-02" class="level4">
+<h4 class="anchored" data-anchor-id="step-02">Step 02</h4>
+<p>Now we have to filter the data set to select just movies from 1920–1979 and movies that has run time between 60–180 minutes. Should have <strong>5651 movies</strong>. Also creating the new variable “decade” from ’startYear” .</p>
+<p>I use filter() from {dplyr} functions to filter the required year ranges and runtime ranges, mutate() to create a new column and assign values to it based on a case given and the pipe operator to do this.</p>
+<p>At the end I use factor() to reorder the new categorical data column chronologically. Now we have a population, the filtered dataset.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(startYear <span class="sc">&gt;=</span> <span class="dv">1920</span>, startYear <span class="sc">&lt;=</span> <span class="dv">1979</span>,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>         runtimeMinutes <span class="sc">&gt;=</span> <span class="dv">60</span>, runtimeMinutes <span class="sc">&lt;=</span> <span class="dv">180</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">decade =</span> <span class="fu">case_when</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    startYear <span class="sc">&gt;=</span> <span class="dv">1920</span> <span class="sc">&amp;</span> startYear <span class="sc">&lt;=</span> <span class="dv">1929</span> <span class="sc">~</span> <span class="st">"20s"</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    startYear <span class="sc">&gt;=</span> <span class="dv">1930</span> <span class="sc">&amp;</span> startYear <span class="sc">&lt;=</span> <span class="dv">1939</span> <span class="sc">~</span> <span class="st">"30s"</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    startYear <span class="sc">&gt;=</span> <span class="dv">1940</span> <span class="sc">&amp;</span> startYear <span class="sc">&lt;=</span> <span class="dv">1949</span> <span class="sc">~</span> <span class="st">"40s"</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    startYear <span class="sc">&gt;=</span> <span class="dv">1950</span> <span class="sc">&amp;</span> startYear <span class="sc">&lt;=</span> <span class="dv">1959</span> <span class="sc">~</span> <span class="st">"50s"</span>,</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    startYear <span class="sc">&gt;=</span> <span class="dv">1960</span> <span class="sc">&amp;</span> startYear <span class="sc">&lt;=</span> <span class="dv">1969</span> <span class="sc">~</span> <span class="st">"60s"</span>,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    startYear <span class="sc">&gt;=</span> <span class="dv">1970</span> <span class="sc">&amp;</span> startYear <span class="sc">&lt;=</span> <span class="dv">1979</span> <span class="sc">~</span> <span class="st">"70s"</span>,</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">NA_character_</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  )) <span class="sc">%&gt;%</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">decade =</span> <span class="fu">factor</span>(decade, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"20s"</span>,<span class="st">"30s"</span>,<span class="st">"40s"</span>,<span class="st">"50s"</span>,<span class="st">"60s"</span>,<span class="st">"70s"</span>)))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>If we check how many left now, we can see 5651</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(d)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5651</code></pre>
+</div>
+</div>
+</section>
+<section id="step-03" class="level4">
+<h4 class="anchored" data-anchor-id="step-03">Step 03</h4>
+<p>Moving to descriptive statistics of the above populations, now I use {ggplot2} to plot histograms of the distribution of <strong>runtimeMinutes</strong> for each decade. We need a separate panel for each decade as well. Since there is 6 decades let’s use a 3 column panel.</p>
+<p>Here we can use geom_histogram() to create the histogram and facet_wrap(~decade) to create a separate histogram panel for each decade so we can compare shapes and typical runtimes across decades.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>p<span class="ot">&lt;-</span> <span class="fu">ggplot</span>(d, <span class="fu">aes</span>(<span class="at">x =</span> runtimeMinutes)) <span class="sc">+</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">5</span>, <span class="at">boundary =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>decade, <span class="at">ncol =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Runtime (minutes)"</span>, <span class="at">y =</span> <span class="st">"Count"</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Runtime Distributions by Decade (1920–1979)"</span>) <span class="sc">+</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>p</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise-05_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="step-04" class="level4">
+<h4 class="anchored" data-anchor-id="step-04">Step 04</h4>
+<p>Now we have to calculate population mean and population standard deviation in <strong>runtimeMinutes</strong> for each decade. For this I create a function called “pop_sd”.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>pop_sd <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sqrt</span>(<span class="fu">mean</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x))<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Now let’s group the data by the decade and use summarize() to compute the population mean and population run time.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(decade) <span class="sc">%&gt;%</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">pop_mean_runtime =</span> <span class="fu">mean</span>(runtimeMinutes, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">pop_sd_runtime   =</span> <span class="fu">pop_sd</span>(runtimeMinutes),</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">pop_N            =</span> <span class="fu">n</span>()</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>results</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 4
+  decade pop_mean_runtime pop_sd_runtime pop_N
+  &lt;fct&gt;             &lt;dbl&gt;          &lt;dbl&gt; &lt;int&gt;
+1 20s                96.3           26.1   152
+2 30s                90.3           17.3   530
+3 40s                97.2           19.1   782
+4 50s                98.9           19.2  1081
+5 60s               106.            21.2  1386
+6 70s               104.            18.0  1720</code></pre>
+</div>
+</div>
+</section>
+<section id="step-05" class="level4">
+<h4 class="anchored" data-anchor-id="step-05">Step 05</h4>
+<p>We need to draw one sample of 100 movies per each decade now and compute sample mean and sample SD per decade.</p>
+<p>To draw one sample of 100 from each decade let’s use following function. Inside that function we can use slice_sample() function to draw samples without replacement. Drawn sample_100 is also like a mini data set now.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>sample_100 <span class="ot">&lt;-</span> d  <span class="sc">%&gt;%</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(decade)  <span class="sc">%&gt;%</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_sample</span>(<span class="at">n =</span> <span class="dv">100</span>, <span class="at">replace =</span> <span class="cn">FALSE</span>)  <span class="sc">%&gt;%</span> <span class="co"># randomly picking 100 rows from each decade group.</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>sample_100</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 600 × 11
+   tconst   titleType primaryTitle startYear runtimeMinutes genres averageRating
+   &lt;chr&gt;    &lt;chr&gt;     &lt;chr&gt;            &lt;dbl&gt;          &lt;dbl&gt; &lt;chr&gt;          &lt;dbl&gt;
+ 1 tt00111… movie     Dr. Jekyll …      1920             82 Drama…           7  
+ 2 tt00204… movie     Old and New       1929            121 Drama            7.2
+ 3 tt00192… movie     The Patsy         1928             78 Comed…           7.4
+ 4 tt00171… movie     Mother            1926             89 Drama            7.5
+ 5 tt00199… movie     The Hollywo…      1929            130 Music…           6  
+ 6 tt00175… movie     West Point        1927             95 Drama…           6.5
+ 7 tt00192… movie     Storm Over …      1928            127 Drama…           7.1
+ 8 tt00168… movie     Flesh and t…      1926            112 Drama…           7.7
+ 9 tt00165… movie     The Wizard …      1925             81 Adven…           5.1
+10 tt00164… movie     The Unholy …      1925             86 Crime…           7.2
+# ℹ 590 more rows
+# ℹ 4 more variables: numVotes &lt;dbl&gt;, nconst &lt;chr&gt;, director &lt;chr&gt;,
+#   decade &lt;fct&gt;</code></pre>
+</div>
+</div>
+<p>Now we can compute sample mean and sample standard deviation for runtime in this mini dataset in each decade and asisgn the values to a tibble.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>sample_statistics <span class="ot">&lt;-</span> sample_100  <span class="sc">%&gt;%</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(decade)  <span class="sc">%&gt;%</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">sample_mean_runtime =</span> <span class="fu">mean</span>(runtimeMinutes),</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">sample_sd_runtime   =</span> <span class="fu">sd</span>(runtimeMinutes),  <span class="co"># because this is a sample here we use (n-1)</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>sample_statistics</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 4
+  decade sample_mean_runtime sample_sd_runtime     n
+  &lt;fct&gt;                &lt;dbl&gt;             &lt;dbl&gt; &lt;int&gt;
+1 20s                   96.1              24.8   100
+2 30s                   90.5              16.1   100
+3 40s                   95.4              20.0   100
+4 50s                   97.6              18.8   100
+5 60s                  106.               19.2   100
+6 70s                  101.               16.6   100</code></pre>
+</div>
+</div>
+</section>
+<section id="step-06" class="level4">
+<h4 class="anchored" data-anchor-id="step-06">Step 06</h4>
+<p>Calculating for each decade the standard error around our estimate of the population mean <strong>runtimeMinutes</strong> based on the standard deviation and sample size (n=100 movies) of our single sample.</p>
+<p>Now that we have calculated sample_sd_runtime in the above step we can use that here to calculate standard error from single sample. We can add this column to the above same column sample_statistics using mutate() and writing the required operation inside.</p>
+<p>To calculate the standard error we can use the formula of sample standard deviation / sqrt (sample size), where sample size is equal to 100 here.</p>
+<p>And let’s add that se_from_single_sample column to our sample_statistics table too.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>sample_statistics <span class="ot">&lt;-</span> sample_statistics <span class="sc">%&gt;%</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">se_from_single_sample =</span> sample_sd_runtime <span class="sc">/</span> <span class="fu">sqrt</span>(n))</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>sample_statistics</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 5
+  decade sample_mean_runtime sample_sd_runtime     n se_from_single_sample
+  &lt;fct&gt;                &lt;dbl&gt;             &lt;dbl&gt; &lt;int&gt;                 &lt;dbl&gt;
+1 20s                   96.1              24.8   100                  2.48
+2 30s                   90.5              16.1   100                  1.61
+3 40s                   95.4              20.0   100                  2.00
+4 50s                   97.6              18.8   100                  1.88
+5 60s                  106.               19.2   100                  1.92
+6 70s                  101.               16.6   100                  1.66</code></pre>
+</div>
+</div>
+</section>
+<section id="step-07" class="level4">
+<h4 class="anchored" data-anchor-id="step-07"><strong>Step 07</strong></h4>
+<p>Now we have to compare the above calculated actual population mean for each decade and to the expected SE in the population mean for samples of size 100 based on the known population standard deviation for each decade. We can use join() for this type of a task.</p>
+<p>We can join the single sample summaries with population summaries by decade.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>comparing_statistics <span class="ot">&lt;-</span> sample_statistics <span class="sc">%&gt;%</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(results, <span class="at">by =</span> <span class="st">"decade"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_error =</span> sample_mean_runtime <span class="sc">-</span> pop_mean_runtime,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">se_expected_from_population =</span> pop_sd_runtime <span class="sc">/</span> <span class="fu">sqrt</span>(n) <span class="co"># we found this pop_sd_runtime in step 04 and now dividing it by sqrt(n) to get the standard error expected from population</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>comparing_statistics</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 10
+  decade sample_mean_runtime sample_sd_runtime     n se_from_single_sample
+  &lt;fct&gt;                &lt;dbl&gt;             &lt;dbl&gt; &lt;int&gt;                 &lt;dbl&gt;
+1 20s                   96.1              24.8   100                  2.48
+2 30s                   90.5              16.1   100                  1.61
+3 40s                   95.4              20.0   100                  2.00
+4 50s                   97.6              18.8   100                  1.88
+5 60s                  106.               19.2   100                  1.92
+6 70s                  101.               16.6   100                  1.66
+# ℹ 5 more variables: pop_mean_runtime &lt;dbl&gt;, pop_sd_runtime &lt;dbl&gt;,
+#   pop_N &lt;int&gt;, mean_error &lt;dbl&gt;, se_expected_from_population &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<p>From above we can see how close each sample mean is to the actual population mean and comparing the sample based standard error and the expected standard error.</p>
+</section>
+<section id="step-08" class="level4">
+<h4 class="anchored" data-anchor-id="step-08">Step 08</h4>
+<p>Now we have to generate sampling distributions of mean run time by decade, by:</p>
+<p>(a) reps -1000 samples , sample size = 100</p>
+<p>We are going to need rep_sample_n() from {infer} to do this, so I am going to install the package now below.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("infer")</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(infer)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>(b) then we also have to calculate the mean <strong>runtimeMinutes</strong> and the standard deviation in <strong>runtimeMinutes</strong> for each decade.</p>
+<p>I am experiencing some unexpected values using a rep_sample_n() function here, because my SD of sample means were very huge values. Also my standard error values from sampling distribution was also high.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># reps &lt;- 1000</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="co"># n_samp &lt;- 100</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="co"># </span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="co"># sample_distribution &lt;- d %&gt;%</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="co">#   group_by(decade) %&gt;%</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="co">#   rep_sample_n(size = n_samp, reps = reps, replace = FALSE) %&gt;%</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="co">#   group_by(decade, replicate) %&gt;%</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="co">#   summarize(</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="co">#     sample_mean_runtime = mean(runtimeMinutes),</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="co">#     sample_sd_runtime   = sd(runtimeMinutes),</span></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="co">#     .groups = "drop"</span></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="co">#   )</span></span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a><span class="co"># </span></span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a><span class="co"># sample_distribution</span></span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a><span class="co"># </span></span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a><span class="co"># glimpse(sample_distribution)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>So i am giing to use a for() loop to do this,Here I am manually isolating each decade , then sample from each decade only.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>reps <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>n_samp <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>sample_distribution <span class="ot">&lt;-</span> <span class="fu">tibble</span>() <span class="co"># Creating an empty tibble to store results</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Looping over decades</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (dec <span class="cf">in</span> <span class="fu">levels</span>(d<span class="sc">$</span>decade)) {</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>  decade_data <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span> <span class="fu">filter</span>(decade <span class="sc">==</span> dec)   <span class="co"># Subsetting data for one decade</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Looping over replicates</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>reps) {</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>    sample <span class="ot">&lt;-</span> <span class="fu">slice_sample</span>(decade_data, <span class="at">n =</span> n_samp, <span class="at">replace =</span> <span class="cn">FALSE</span>)   <span class="co"># Drawing one random sample of size 100</span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calculating mean and SD</span></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>    sample_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(sample<span class="sc">$</span>runtimeMinutes)</span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>    sample_sd   <span class="ot">&lt;-</span> <span class="fu">sd</span>(sample<span class="sc">$</span>runtimeMinutes)</span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>    sample_distribution <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>      sample_distribution,</span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tibble</span>(</span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>        <span class="at">decade =</span> dec,</span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>        <span class="at">replicate =</span> i,</span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a>        <span class="at">sample_mean_runtime =</span> sample_mean,</span>
+<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>        <span class="at">sample_sd_runtime =</span> sample_sd</span>
+<span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb25-28"><a href="#cb25-28" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb25-29"><a href="#cb25-29" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-32"><a href="#cb25-32" aria-hidden="true" tabindex="-1"></a>sample_distribution</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6,000 × 4
+   decade replicate sample_mean_runtime sample_sd_runtime
+   &lt;chr&gt;      &lt;int&gt;               &lt;dbl&gt;             &lt;dbl&gt;
+ 1 20s            1               100.               27.6
+ 2 20s            2                96.1              26.3
+ 3 20s            3                97.5              27.6
+ 4 20s            4                96.4              27.0
+ 5 20s            5                96.1              25.6
+ 6 20s            6                93.9              24.3
+ 7 20s            7                97.0              27.4
+ 8 20s            8                98.2              28.5
+ 9 20s            9                94.1              25.4
+10 20s           10                96.5              25.4
+# ℹ 5,990 more rows</code></pre>
+</div>
+</div>
+<p>I have done repeated sampling by taking random 1000 samples of size 100 from each decade and for each replicate sample calculated the sample mean and sample standard deviation using summarize(). The collection of replicate means shows the sampling distribution of the mean for each decade.</p>
+</section>
+<section id="step-09" class="level4">
+<h4 class="anchored" data-anchor-id="step-09">Step 09</h4>
+<p>Now for each decade let’s calculate mean of sampling distribution of means (should approximate population mean) ,SD of sampling distribution of means (this is an SE estimate)</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>sampling_summary <span class="ot">&lt;-</span> sample_distribution  <span class="sc">%&gt;%</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(decade)  <span class="sc">%&gt;%</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_of_sample_means =</span> <span class="fu">mean</span>(sample_mean_runtime),</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">se_from_sampling_dist =</span> <span class="fu">sd</span>(sample_mean_runtime),</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>sampling_summary</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 3
+  decade mean_of_sample_means se_from_sampling_dist
+  &lt;chr&gt;                 &lt;dbl&gt;                 &lt;dbl&gt;
+1 20s                    96.2                  1.53
+2 30s                    90.3                  1.54
+3 40s                    97.2                  1.85
+4 50s                    99.0                  1.84
+5 60s                   106.                   1.96
+6 70s                   104.                   1.74</code></pre>
+</div>
+</div>
+<p>Now we can plot the histogram for sampling distribution of means. Using ggplot() for this,</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sample_distribution, <span class="fu">aes</span>(<span class="at">x =</span> sample_mean_runtime)) <span class="sc">+</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">1</span>, <span class="at">boundary =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>decade, <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Sample mean runtime (minutes)"</span>, <span class="at">y =</span> <span class="st">"Count"</span>,</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Sampling Distributions of Mean Runtime (n=100, reps=1000)"</span>) <span class="sc">+</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise-05_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>thinking about the shape of the histograms, we can say that histograms of sample means are typically bell-shaped because averages tend to become normal as sample size increases.</p>
+</section>
+<section id="step-10" class="level4">
+<h4 class="anchored" data-anchor-id="step-10">Step 10</h4>
+<p>Now finally we have to compare the standard error in runtimeMinutes for samples of size 100 from each decade.</p>
+<p>1) as estimated from my first sample of 100 movies 2) as calculated from the known <em>population</em> standard deviations for each decade , 3) as estimated from the sampling distribution of sample means for each decade</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>final_comparison <span class="ot">&lt;-</span> sample_statistics <span class="sc">%&gt;%</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(decade, se_from_single_sample) <span class="sc">%&gt;%</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(results <span class="sc">%&gt;%</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>              <span class="fu">mutate</span>(<span class="at">se_expected_from_population =</span> pop_sd_runtime <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">100</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>              <span class="fu">select</span>(decade, se_expected_from_population),</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="st">"decade"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(sampling_summary <span class="sc">%&gt;%</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>              <span class="fu">select</span>(decade, se_from_sampling_dist),</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="st">"decade"</span>)</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>final_comparison</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 4
+  decade se_from_single_sample se_expected_from_population se_from_sampling_dist
+  &lt;chr&gt;                  &lt;dbl&gt;                       &lt;dbl&gt;                 &lt;dbl&gt;
+1 20s                     2.48                        2.61                  1.53
+2 30s                     1.61                        1.73                  1.54
+3 40s                     2.00                        1.91                  1.85
+4 50s                     1.88                        1.92                  1.84
+5 60s                     1.92                        2.12                  1.96
+6 70s                     1.66                        1.80                  1.74</code></pre>
+</div>
+</div>
+<p>The 3 approaches seems to be giving approximately similar error estimates for decades.</p>
+</section>
+<section id="challenge-02" class="level4">
+<h4 class="anchored" data-anchor-id="challenge-02"><strong>Challenge 02</strong></h4>
+</section>
+<section id="step-01-1" class="level4">
+<h4 class="anchored" data-anchor-id="step-01-1"><strong>Step 01</strong></h4>
+<p>First I loaded zombies.csv from the provided URL as tibble “z” and I am inspecting the variables inside as well.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>f1 <span class="ot">&lt;-</span> <span class="st">"https://raw.githubusercontent.com/difiore/ada-datasets/main/zombies.csv"</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(f1, <span class="at">show_col_types =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 1000 Columns: 10
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (4): first_name, last_name, gender, major
+dbl (6): id, height, weight, zombies_killed, years_of_education, age
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(z)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 1,000
+Columns: 10
+$ id                 &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, …
+$ first_name         &lt;chr&gt; "Sarah", "Mark", "Brandon", "Roger", "Tammy", "Anth…
+$ last_name          &lt;chr&gt; "Little", "Duncan", "Perez", "Coleman", "Powell", "…
+$ gender             &lt;chr&gt; "Female", "Male", "Male", "Male", "Female", "Male",…
+$ height             &lt;dbl&gt; 62.88951, 67.80277, 72.12908, 66.78484, 64.71832, 7…
+$ weight             &lt;dbl&gt; 132.0872, 146.3753, 152.9370, 129.7418, 132.4265, 1…
+$ zombies_killed     &lt;dbl&gt; 2, 5, 1, 5, 4, 1, 0, 4, 9, 2, 4, 4, 2, 5, 4, 2, 5, …
+$ years_of_education &lt;dbl&gt; 1, 3, 1, 6, 3, 4, 4, 0, 3, 3, 4, 3, 1, 5, 5, 2, 1, …
+$ major              &lt;chr&gt; "medicine/nursing", "criminal justice administratio…
+$ age                &lt;dbl&gt; 17.64275, 22.58951, 21.91276, 18.19058, 21.10399, 2…</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(z, <span class="at">n =</span> <span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 10
+      id first_name last_name gender height weight zombies_killed
+   &lt;dbl&gt; &lt;chr&gt;      &lt;chr&gt;     &lt;chr&gt;   &lt;dbl&gt;  &lt;dbl&gt;          &lt;dbl&gt;
+ 1     1 Sarah      Little    Female   62.9   132.              2
+ 2     2 Mark       Duncan    Male     67.8   146.              5
+ 3     3 Brandon    Perez     Male     72.1   153.              1
+ 4     4 Roger      Coleman   Male     66.8   130.              5
+ 5     5 Tammy      Powell    Female   64.7   132.              4
+ 6     6 Anthony    Green     Male     71.2   153.              1
+ 7     7 Theresa    Hamilton  Female   70.3   160.              0
+ 8     8 Phyllis    Jenkins   Female   59.8   109.              4
+ 9     9 Steven     Long      Male     68.6   153.              9
+10    10 Russell    Chavez    Male     72.8   169.              2
+# ℹ 3 more variables: years_of_education &lt;dbl&gt;, major &lt;chr&gt;, age &lt;dbl&gt;</code></pre>
+</div>
+</div>
+</section>
+<section id="step-02-1" class="level4">
+<h4 class="anchored" data-anchor-id="step-02-1">Step 02</h4>
+<p>Now we need to calculate the population mean and standard deviation for each quantitative random variable in the data set (height, weight, age, number of zombies killed, and years of education. We can check for all the quantitative random variables in the data set. We can skip “id” from the list.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>is_quantitative <span class="ot">&lt;-</span> <span class="fu">sapply</span>(z, is.numeric)</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>quantitative_vars <span class="ot">&lt;-</span> <span class="fu">names</span>(z)[is_quantitative]</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(quantitative_vars)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "id"                 "height"             "weight"            
+[4] "zombies_killed"     "years_of_education" "age"               </code></pre>
+</div>
+</div>
+<p>Calculating the population mean and standard deviation for each quantitative random variable identified above using summarize(acorss()). We are going to need the functions as same for calculating the pop_sd(). We do not use <code>sd()</code> here because <code>sd()</code> uses n − 1 (sample SD).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>pop_sd <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sqrt</span>(<span class="fu">mean</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x))<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Since our chosen identified variable are in a list now we use (.x) as a placeholder for the current element being processed from our list.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>population_statistics <span class="ot">&lt;-</span> z <span class="sc">%&gt;%</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">across</span>(</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">c</span>(height, weight, age, zombies_killed, years_of_education),</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>      <span class="fu">list</span>(<span class="at">pop_mean =</span> <span class="sc">~</span><span class="fu">mean</span>(.x), <span class="at">pop_sd =</span> <span class="sc">~</span><span class="fu">pop_sd</span>(.x))</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>population_statistics</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 10
+  height_pop_mean height_pop_sd weight_pop_mean weight_pop_sd age_pop_mean
+            &lt;dbl&gt;         &lt;dbl&gt;           &lt;dbl&gt;         &lt;dbl&gt;        &lt;dbl&gt;
+1            67.6          4.31            144.          18.4         20.0
+# ℹ 5 more variables: age_pop_sd &lt;dbl&gt;, zombies_killed_pop_mean &lt;dbl&gt;,
+#   zombies_killed_pop_sd &lt;dbl&gt;, years_of_education_pop_mean &lt;dbl&gt;,
+#   years_of_education_pop_sd &lt;dbl&gt;</code></pre>
+</div>
+</div>
+</section>
+<section id="step-03-1" class="level4">
+<h4 class="anchored" data-anchor-id="step-03-1">Step 03</h4>
+<p>Now let’s plot above variables using {ggplot} and make boxplots of each of these variables by gender.</p>
+<p>Converted numeric variables into long format. There is a reason for that. According to the way the dataset z is now, it is hard to draw boxplots of all variables once. So I have converted z into long format so one plotting command can draw boxplots for multiple variables.</p>
+<p>After that I created boxplots by gender for each variable using facet_wrap(), which makes a separate panel per variable.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>z_long <span class="ot">&lt;-</span> z <span class="sc">%&gt;%</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(gender, height, weight, age, zombies_killed, years_of_education) <span class="sc">%&gt;%</span></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">c</span>(height, weight, age, zombies_killed, years_of_education),</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"variable"</span>,</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"value"</span></span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(z_long,<span class="dv">10</span>) <span class="co"># checking the format of the data table now</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 3
+   gender variable           value
+   &lt;chr&gt;  &lt;chr&gt;              &lt;dbl&gt;
+ 1 Female height              62.9
+ 2 Female weight             132. 
+ 3 Female age                 17.6
+ 4 Female zombies_killed       2  
+ 5 Female years_of_education   1  
+ 6 Male   height              67.8
+ 7 Male   weight             146. 
+ 8 Male   age                 22.6
+ 9 Male   zombies_killed       5  
+10 Male   years_of_education   3  </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(z_long, <span class="fu">aes</span>(<span class="at">x =</span> gender, <span class="at">y =</span> value)) <span class="sc">+</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>variable, <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Gender"</span>, <span class="at">y =</span> <span class="st">"Value"</span>, <span class="at">title =</span> <span class="st">"Boxplots by Gender"</span>) <span class="sc">+</span></span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise-05_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="step-04-1" class="level4">
+<h4 class="anchored" data-anchor-id="step-04-1">Step 04</h4>
+<p>Now we have to use {ggplot} and make scatterplots of height and weight in relation to age, using age as the variable. The drawn scatterplots shows us the relationships between age and height/weight.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>p1<span class="ot">&lt;-</span><span class="fu">ggplot</span>(z, <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> height, <span class="at">color =</span> gender)) <span class="sc">+</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>)</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>p1</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise-05_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>p2<span class="ot">&lt;-</span><span class="fu">ggplot</span>(z, <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> weight, <span class="at">color =</span> gender)) <span class="sc">+</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) </span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>p2</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise-05_files/figure-html/unnamed-chunk-23-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="step-05-1" class="level4">
+<h4 class="anchored" data-anchor-id="step-05-1">Step 05</h4>
+<p>Now that we have to plot a histogram for each variable we identified above, it would be easy for us to use the z_long tibble again.And again we can use facet_wrap() to create the number of panel we need in the plot equal to number of variables, and keep the scale for y free, because all the variables do not have same values.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(z_long, <span class="fu">aes</span>(<span class="at">x =</span> value)) <span class="sc">+</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>) <span class="sc">+</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>variable, <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise-05_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>By looking at the histograms we can say that the distributions of age,height and weight look normal because they seem to be roughly symmetric and bell shaped but the distributions of years_of_education and zombies_killed lood left skewed.</p>
+<p>and to see the normal distribution situation of the above distributions now we have to use Q-Q plots, first I had to look up what the Q-Q plot does. Well it is a graphical tool plotting the quantiles of the data against the quantiles of that distribution. If points lie close to the straight line, the data are approximately normal.</p>
+<p>Trying to implement it,</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(z_long, <span class="fu">aes</span>(<span class="at">sample =</span> value)) <span class="sc">+</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq_line</span>() <span class="sc">+</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>variable, <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise-05_files/figure-html/unnamed-chunk-25-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>while plots of the first three distributions’ (age, height and weight) Q-Q points seems to follow the line, the left skewed distirbutions’ Q-Q points seemed to be away from the line. while I feel the distribution of years_of_education reflects a poisson distribution, the distribution of zombies_killed reflect also a poisson distribution, because I can see data are present as counts for some values.</p>
+</section>
+<section id="step-06-1" class="level4">
+<h4 class="anchored" data-anchor-id="step-06-1">Step 06</h4>
+<p>Now we have to draw one sample of 50 zombie apocalypse survivors (without replacement) from this population. We can use slice_sample() just like in the previous challenge we used for this task as well.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>sample_of_50 <span class="ot">&lt;-</span> z <span class="sc">%&gt;%</span> </span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_sample</span>(<span class="at">n =</span> <span class="dv">50</span>, <span class="at">replace =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Now we have to calculate the mean and sample standard deviation for each variable. So, going across all identifies numeric variables again,</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>sample_of_50_statistics <span class="ot">&lt;-</span> sample_of_50 <span class="sc">%&gt;%</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">across</span>(</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">c</span>(height, weight, age, zombies_killed, years_of_education),</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>      <span class="fu">list</span>(</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">mean =</span> <span class="sc">~</span><span class="fu">mean</span>(.x),</span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">sd   =</span> <span class="sc">~</span><span class="fu">sd</span>(.x),</span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">se   =</span> <span class="sc">~</span><span class="fu">sd</span>(.x)<span class="sc">/</span><span class="fu">sqrt</span>(<span class="fu">length</span>(.x)),<span class="co"># Calculating the standard error for each variable</span></span>
+<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a>        <span class="co"># using the same standard error to get 95% confidence interval for each mean</span></span>
+<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">confidence_interval_low  =</span> <span class="sc">~</span><span class="fu">mean</span>(.x) <span class="sc">+</span> <span class="fu">qt</span>(<span class="fl">0.025</span>, <span class="at">df =</span> <span class="fu">length</span>(.x)<span class="sc">-</span><span class="dv">1</span>) <span class="sc">*</span> (<span class="fu">sd</span>(.x)<span class="sc">/</span><span class="fu">sqrt</span>(<span class="fu">length</span>(.x))),</span>
+<span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a>        <span class="at">confidence_interval_high =</span> <span class="sc">~</span><span class="fu">mean</span>(.x) <span class="sc">+</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="fu">length</span>(.x)<span class="sc">-</span><span class="dv">1</span>) <span class="sc">*</span> (<span class="fu">sd</span>(.x)<span class="sc">/</span><span class="fu">sqrt</span>(<span class="fu">length</span>(.x)))</span>
+<span id="cb51-14"><a href="#cb51-14" aria-hidden="true" tabindex="-1"></a>      )</span>
+<span id="cb51-15"><a href="#cb51-15" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb51-17"><a href="#cb51-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-18"><a href="#cb51-18" aria-hidden="true" tabindex="-1"></a>sample_of_50_statistics</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 25
+  height_mean height_sd height_se height_confidence_int…¹ height_confidence_in…²
+        &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;                   &lt;dbl&gt;                  &lt;dbl&gt;
+1        67.5      4.33     0.612                    66.3                   68.8
+# ℹ abbreviated names: ¹​height_confidence_interval_low,
+#   ²​height_confidence_interval_high
+# ℹ 20 more variables: weight_mean &lt;dbl&gt;, weight_sd &lt;dbl&gt;, weight_se &lt;dbl&gt;,
+#   weight_confidence_interval_low &lt;dbl&gt;,
+#   weight_confidence_interval_high &lt;dbl&gt;, age_mean &lt;dbl&gt;, age_sd &lt;dbl&gt;,
+#   age_se &lt;dbl&gt;, age_confidence_interval_low &lt;dbl&gt;,
+#   age_confidence_interval_high &lt;dbl&gt;, zombies_killed_mean &lt;dbl&gt;, …</code></pre>
+</div>
+</div>
+<p>To get the 95% confidence interval of each mean we can use qt() in the process of getting the margin of error</p>
+</section>
+<section id="step-07-1" class="level4">
+<h4 class="anchored" data-anchor-id="step-07-1">Step 07</h4>
+<p>Now we have to draw another 199 samples to create a sampling distribution. Since we have one sample altogether all samples are 200. I am going to do this using a for loop again. Looping through 200 reps I pick samples of 50 using slice_sample inside the loop. And I am going to add the means of ecery variable of every sample I go through the loop into a list. Then I form a tibble out of those combining the rows.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>reps <span class="ot">&lt;-</span> <span class="dv">200</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>n_samp <span class="ot">&lt;-</span> <span class="dv">50</span></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>means_list <span class="ot">&lt;-</span> <span class="fu">vector</span>(<span class="st">"list"</span>, reps)</span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>reps) {</span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>  sample_50_new <span class="ot">&lt;-</span> z <span class="sc">%&gt;%</span> <span class="fu">slice_sample</span>(<span class="at">n =</span> n_samp, <span class="at">replace =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a>  means_list[[i]] <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">replicate =</span> i,</span>
+<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">height =</span> <span class="fu">mean</span>(sample_50_new<span class="sc">$</span>height),</span>
+<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">weight =</span> <span class="fu">mean</span>(sample_50_new<span class="sc">$</span>weight),</span>
+<span id="cb53-13"><a href="#cb53-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">age =</span> <span class="fu">mean</span>(sample_50_new<span class="sc">$</span>age),</span>
+<span id="cb53-14"><a href="#cb53-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">zombies_killed =</span> <span class="fu">mean</span>(sample_50_new<span class="sc">$</span>zombies_killed),</span>
+<span id="cb53-15"><a href="#cb53-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">years_of_education =</span> <span class="fu">mean</span>(sample_50_new<span class="sc">$</span>years_of_education)</span>
+<span id="cb53-16"><a href="#cb53-16" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb53-17"><a href="#cb53-17" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb53-18"><a href="#cb53-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-19"><a href="#cb53-19" aria-hidden="true" tabindex="-1"></a>sample_means <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(means_list)</span>
+<span id="cb53-20"><a href="#cb53-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-21"><a href="#cb53-21" aria-hidden="true" tabindex="-1"></a>sample_means</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 200 × 6
+   replicate height weight   age zombies_killed years_of_education
+       &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;          &lt;dbl&gt;              &lt;dbl&gt;
+ 1         1   68.0   145.  19.8           2.6                3.28
+ 2         2   67.0   141.  19.6           2.88               2.76
+ 3         3   68.1   144.  21.0           2.96               3   
+ 4         4   68.3   146.  20.2           3.04               3.26
+ 5         5   67.1   142.  20.1           3.16               2.96
+ 6         6   67.3   145.  19.8           3.42               2.9 
+ 7         7   67.4   144.  19.7           2.88               3.26
+ 8         8   65.8   137.  19.0           3.06               2.94
+ 9         9   67.1   140.  20.1           3.14               3.08
+10        10   67.6   143.  20.6           2.98               3.08
+# ℹ 190 more rows</code></pre>
+</div>
+</div>
+<p>Now that we do have the sample_means of all variables from all the 200 samples we picked, now we can go for looking at the mean and the SD of those sampling distributions and assign that to a summary table.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>sample_means_summary <span class="ot">&lt;-</span> sample_means <span class="sc">%&gt;%</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">across</span>(</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">c</span>(height, weight, age, zombies_killed, years_of_education),</span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>      <span class="fu">list</span>(<span class="at">sample_distribution_mean =</span> <span class="sc">~</span><span class="fu">mean</span>(.x), <span class="at">samp_distribution_sd =</span> <span class="sc">~</span><span class="fu">sd</span>(.x))</span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a>sample_means_summary</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 10
+  height_sample_distribution_mean height_samp_distribut…¹ weight_sample_distri…²
+                            &lt;dbl&gt;                   &lt;dbl&gt;                  &lt;dbl&gt;
+1                            67.6                   0.618                   144.
+# ℹ abbreviated names: ¹​height_samp_distribution_sd,
+#   ²​weight_sample_distribution_mean
+# ℹ 7 more variables: weight_samp_distribution_sd &lt;dbl&gt;,
+#   age_sample_distribution_mean &lt;dbl&gt;, age_samp_distribution_sd &lt;dbl&gt;,
+#   zombies_killed_sample_distribution_mean &lt;dbl&gt;,
+#   zombies_killed_samp_distribution_sd &lt;dbl&gt;,
+#   years_of_education_sample_distribution_mean &lt;dbl&gt;, …</code></pre>
+</div>
+</div>
+<p>Let’s look at this the long table way for it to look clearly.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>sample_means_summary_long <span class="ot">&lt;-</span> sample_means_summary <span class="sc">%&gt;%</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">everything</span>(),</span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="fu">c</span>(<span class="st">"variable"</span>, <span class="st">".value"</span>),</span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_pattern =</span> <span class="st">"(.*)_(sample_distribution_mean|samp_distribution_sd)"</span></span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>sample_means_summary_long</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 3
+  variable           sample_distribution_mean samp_distribution_sd
+  &lt;chr&gt;                                 &lt;dbl&gt;                &lt;dbl&gt;
+1 height                                67.6                 0.618
+2 weight                               144.                  2.53 
+3 age                                   20.1                 0.383
+4 zombies_killed                         2.99                0.236
+5 years_of_education                     3.02                0.228</code></pre>
+</div>
+</div>
+<p>Now that we have to look for how do the SD values from above sampling distributions for each variable compare to the standard errors estimated from our first sample of size 50,</p>
+<p>standard errors estimated from our first sample of size 50,</p>
+<p>weight_se = 2.256843, height_se =0.5766397, age_se = 0.4226011 , years_of_education_se = 0.2779277, zombies_killed_se= 0.2193869</p>
+<p>they look pretty similar and approximately very near equal values.</p>
+</section>
+<section id="step-08-1" class="level4">
+<h4 class="anchored" data-anchor-id="step-08-1">Step 08</h4>
+<p>Now plotting the sampling distributions for each variable mean. According to the way the sample_means is now, it is hard to draw boxplots of all variables once. So I have converted sample_means into long format so one plotting command can draw boxplots for multiple variables.</p>
+<p>After that I created boxplots using facet_wrap(), which makes a separate panel per variable.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>sample_means_long <span class="ot">&lt;-</span> sample_means <span class="sc">%&gt;%</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">c</span>(height, weight, age, zombies_killed, years_of_education),</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"variable"</span>,</span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"mean_value"</span></span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sample_means_long, <span class="fu">aes</span>(<span class="at">x =</span> mean_value)) <span class="sc">+</span></span>
+<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>) <span class="sc">+</span></span>
+<span id="cb59-10"><a href="#cb59-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>variable, <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
+<span id="cb59-11"><a href="#cb59-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Sampling Distributions of Sample Means"</span>,</span>
+<span id="cb59-12"><a href="#cb59-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Sample mean"</span>, <span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
+<span id="cb59-13"><a href="#cb59-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="exercise-05_files/figure-html/unnamed-chunk-31-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The sampling distributions seem normal for years_of_education and zombies_killed, which were not initially normally distributed. This occurs due to the Central Limit Theorem, which says that regardless of the initial distribution, the distribution of the sample mean will be roughly normal when the sample size is sufficiently big (in this case, n = 50).</p>
+</section>
+<section id="step-09-1" class="level4">
+<h4 class="anchored" data-anchor-id="step-09-1">Step 09</h4>
+<p>First Let’s construct 95% confidence intervals directly from the sampling distributions by taking the 2.5% and 97.5% quantiles of the sample means.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>confidence_intervals_from_sampling_distributions <span class="ot">&lt;-</span> sample_means_long <span class="sc">%&gt;%</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(variable) <span class="sc">%&gt;%</span></span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">confidence_interval_low  =</span> <span class="fu">quantile</span>(mean_value, <span class="fl">0.025</span>),</span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">confidence_interval_high =</span> <span class="fu">quantile</span>(mean_value, <span class="fl">0.975</span>),</span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-9"><a href="#cb60-9" aria-hidden="true" tabindex="-1"></a>confidence_intervals_from_sampling_distributions</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 3
+  variable           confidence_interval_low confidence_interval_high
+  &lt;chr&gt;                                &lt;dbl&gt;                    &lt;dbl&gt;
+1 age                                  19.3                     20.9 
+2 height                               66.3                     68.9 
+3 weight                              139.                     149.  
+4 years_of_education                    2.56                     3.48
+5 zombies_killed                        2.54                     3.46</code></pre>
+</div>
+</div>
+<p>Comparison of the 95% Confidence Intervals between one sampled and sample distributioned values extracted. By looking at the values at step 07,</p>
+<p>The 95% confidence intervals estimated from a single sample of 50 individuals were generally very similar to the confidence intervals derived from the simulated sampling distributions of 200 sample means.</p>
+<ul>
+<li><p>For height, the CI based on the single sample ranged from 65.76 to 68.07, while the CI estimated from the sampling distribution ranged from 66.58 to 68.64. These intervals largely overlap and have similar widths.</p></li>
+<li><p>For weight, the single sample CI was 136.04 to 145.11, while the simulation-based CI was 139.07 to 148.76. Although the sampling-distribution interval is slightly wider and shifted upward, the intervals still overlap substantially.</p></li>
+<li><p>For age, the single sample CI ranged from 18.73 to 20.43, whereas the sampling-distribution CI ranged from 19.28 to 20.89. Again, the two intervals are very similar and overlap considerably.</p></li>
+<li><p>For zombies killed, the single sample CI was 2.60 to 3.48, compared to 2.58 to 3.46 from the sampling distribution. These intervals are almost identical.</p></li>
+<li><p>For years of education, the single sample CI ranged from 2.42 to 3.34, while the sampling-distribution CI ranged from 2.52 to 3.42, which are also very close.</p></li>
+<li><p>Overall, the two methods produce very similar confidence intervals, which is expected because the standard error estimated from a single sample approximates the standard deviation of the sampling distribution of the mean.</p></li>
+</ul>
+</section>
+<section id="step-10-1" class="level4">
+<h4 class="anchored" data-anchor-id="step-10-1">Step 10</h4>
+<p>Using bootstrapping to generate a 95% confidence interval for each variable mean by resampling 1000 samples, with replacement</p>
+<p>here we can take your original sample (the 50 survivors) and resample from it with replacement many times and compute the mean each time. Those means will create a bootstrap sampling distribution. I a, going to create a function to compute mean everytime and then the 2.5% and 97.5% quantile. We will need it for 95% CI.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>bootstrap_confidence_interval_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">reps=</span> <span class="dv">1000</span>) {</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">length</span>(x)</span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>  boot_means <span class="ot">&lt;-</span> <span class="fu">numeric</span>(reps)</span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>reps) {</span>
+<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a>    boot_sample <span class="ot">&lt;-</span> <span class="fu">sample</span>(x, <span class="at">size =</span> n, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a>    boot_means[i] <span class="ot">&lt;-</span> <span class="fu">mean</span>(boot_sample)</span>
+<span id="cb62-8"><a href="#cb62-8" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb62-9"><a href="#cb62-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-10"><a href="#cb62-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">quantile</span>(boot_means, <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>))</span>
+<span id="cb62-11"><a href="#cb62-11" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>We have to do this for every chosen variable. So we create the bootstrap_results tibble to store these values.We can see that an empty tibble with 5 rows and 3 columns get created after this step.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>bootstrap_results <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">variable =</span> <span class="fu">c</span>(<span class="st">"height"</span>, <span class="st">"weight"</span>, <span class="st">"age"</span>, <span class="st">"zombies_killed"</span>, <span class="st">"years_of_education"</span>),</span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">confidence_interval_lows =</span> <span class="cn">NA_real_</span>,</span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">confidence_interval_highs =</span> <span class="cn">NA_real_</span></span>
+<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Now we can go through every variable and calculate the bootstrap means and the quantile for 95% CI and add them to the empty tibble above we created to store the results.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>vars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"height"</span>, <span class="st">"weight"</span>, <span class="st">"age"</span>, <span class="st">"zombies_killed"</span>, <span class="st">"years_of_education"</span>)</span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">seq_along</span>(vars)) {</span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>  v <span class="ot">&lt;-</span> vars[j]</span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a>  confidence_interval <span class="ot">&lt;-</span> <span class="fu">bootstrap_confidence_interval_mean</span>(sample_of_50[[v]], <span class="at">reps =</span> <span class="dv">1000</span>)</span>
+<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a>  bootstrap_results<span class="sc">$</span>confidence_interval_lows[j] <span class="ot">&lt;-</span> confidence_interval[<span class="dv">1</span>]</span>
+<span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a>  bootstrap_results<span class="sc">$</span>confidence_interval_highs[j] <span class="ot">&lt;-</span> confidence_interval[<span class="dv">2</span>]</span>
+<span id="cb64-8"><a href="#cb64-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb64-9"><a href="#cb64-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-10"><a href="#cb64-10" aria-hidden="true" tabindex="-1"></a>bootstrap_results</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 3
+  variable           confidence_interval_lows confidence_interval_highs
+  &lt;chr&gt;                                 &lt;dbl&gt;                     &lt;dbl&gt;
+1 height                                66.4                      68.8 
+2 weight                               140.                      149.  
+3 age                                   18.3                      20.2 
+4 zombies_killed                         2.98                      4   
+5 years_of_education                     2.36                      3.14</code></pre>
+</div>
+</div>
+<p>Comparing the CI I got in this step to the CIs generated in Step 9, Following we have the tibble we got for CI lows and highs, using sampling distributions.</p>
+<p><strong>Vaues from step 09 below</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/clipboard-3380045981.png" class="img-fluid figure-img"></p>
+<figcaption>Compared to step 09, we can see that from bootstrapping we have also obtained low and high for CIs, very similar values. Overall, the two methods produce very similar confidence intervals.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

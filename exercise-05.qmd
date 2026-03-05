@@ -1,10 +1,10 @@
 ---
-title: "document"
+title: "Exercise 05"
 format: html
 editor: visual
 ---
 
-## **Exercise 05 - Generate Sampling Distributions and CIs**
+## **Generating Sampling Distributions and CIs**
 
 #### **Challenge 1**
 
